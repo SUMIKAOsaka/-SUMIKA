@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大阪賃貸不動産|SUMIKA | 大阪の賃貸物件紹介</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0e0e0e;
+    --white: #f7f5f2;
+    --accent: #c8a96e;
+    --gray: #888;
+    --light: #e8e4dc;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(14,14,14,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(200,169,110,0.2);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .logo span {
+    font-weight: 300;
+    color: var(--white);
+    font-size: 0.75rem;
+    display: block;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-top: -2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--black) !important;
+    opacity: 1 !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    font-weight: 500 !important;
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: #d4b87a !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 8rem 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(14,14,14,0.3) 0%, rgba(14,14,14,0.75) 60%, rgba(14,14,14,1) 100%),
+      url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1800&q=80') center/cover no-repeat;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+  }
+
+  .hero-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 0.5px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+    opacity: 0.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 2;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+  .btn-primary:hover { background: #d4b87a; }
+
+  .btn-outline {
+    border: 0.5px solid rgba(247,245,242,0.4);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    border-radius: 2px;
+    transition: border-color 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 0.5px solid rgba(200,169,110,0.2);
+    border-bottom: 0.5px solid rgba(200,169,110,0.2);
+  }
+
+  .stat {
+    padding: 2.5rem 4rem;
+    border-right: 0.5px solid rgba(200,169,110,0.15);
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    opacity: 0.55;
+    letter-spacing: 0.1em;
+  }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 0.5px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  /* FEATURES */
+  #features {
+    background: #141414;
+  }
+
+  .features-header {
+    max-width: 560px;
+    margin-bottom: 4rem;
+  }
+
+  .features-header p {
+    font-size: 0.9rem;
+    opacity: 0.6;
+    line-height: 2;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 0.5px solid rgba(200,169,110,0.15);
+  }
+
+  .feature {
+    padding: 2.5rem;
+    border-right: 0.5px solid rgba(200,169,110,0.15);
+    border-bottom: 0.5px solid rgba(200,169,110,0.15);
+    transition: background 0.3s;
+  }
+
+  .feature:hover { background: rgba(200,169,110,0.04); }
+
+  .feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: rgba(200,169,110,0.25);
+    font-weight: 300;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .feature h3 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .feature p {
+    font-size: 0.82rem;
+    opacity: 0.55;
+    line-height: 1.9;
+  }
+
+  /* AREAS */
+  #areas { background: var(--black); }
+
+  .areas-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 3rem;
+  }
+
+  .areas-intro p {
+    font-size: 0.9rem;
+    opacity: 0.6;
+    line-height: 2;
+  }
+
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(200,169,110,0.1);
+  }
+
+  .area-card {
+    background: var(--black);
+    padding: 2rem 2.5rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .area-card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .area-card-link:hover { background: #181818; }
+
+  .area-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .area-sub {
+    font-size: 0.78rem;
+    opacity: 0.45;
+    letter-spacing: 0.08em;
+  }
+
+  /* CTA */
+  #contact {
+    background: #0a0a0a;
+    text-align: center;
+    padding: 8rem 4rem;
+    border-top: 0.5px solid rgba(200,169,110,0.15);
+  }
+
+  #contact .section-label { justify-content: center; }
+  #contact .section-label::before { display: none; }
+
+  #contact .section-title { margin-bottom: 1rem; }
+
+  #contact p {
+    font-size: 0.9rem;
+    opacity: 0.6;
+    margin-bottom: 2.5rem;
+    line-height: 2;
+  }
+
+  .line-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #06C755;
+    color: #fff;
+    padding: 1rem 2.5rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    transition: background 0.3s;
+  }
+  .line-btn:hover { background: #05b34c; }
+
+  .line-icon {
+    width: 20px;
+    height: 20px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.281.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 0.5px solid rgba(200,169,110,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 0.72rem;
+    opacity: 0.35;
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.9s ease both; }
+  .delay-1 { animation-delay: 0.15s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.45s; }
+  .delay-4 { animation-delay: 0.6s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1.25rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { padding: 1.5rem; border-right: none; }
+    section { padding: 4rem 1.5rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .areas-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+    .areas-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    大阪賃貸不動産|SUMIKA
+    <span>Osaka Real Estate</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">特徴</a></li>
+    <li><a href="#areas">エリア</a></li>
+    <li><a href="https://lin.ee/7M7Sl1S" target="_blank" rel="noopener noreferrer" class="nav-cta">LINEで相談</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-label fade-up">大阪賃貸不動産|SUMIKA</p>
+    <h1 class="fade-up delay-1">あなたの<em>理想の部屋</em>を、<br>大阪で見つける。</h1>
+    <p class="fade-up delay-2">大阪の賃貸物件を丁寧にご紹介。エリアや家賃、間取りのご希望をLINEで気軽にご相談ください。</p>
+    <div class="hero-btns fade-up delay-3">
+      <a href="https://lin.ee/7M7Sl1S" target="_blank" rel="noopener noreferrer" class="btn-primary">LINEで相談する</a>
+      <a href="#features" class="btn-outline">詳しく見る</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">大阪</div>
+    <div class="stat-label">対応エリア</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">無料</div>
+    <div class="stat-label">ご相談・物件紹介</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">LINE</div>
+    <div class="stat-label">かんたん問い合わせ</div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="features-header">
+    <p class="section-label">Features</p>
+    <h2 class="section-title">選ばれる<br>3つの理由</h2>
+    <p>大阪で賃貸を探すなら、気軽に・丁寧に・スムーズに。お部屋探しをトータルでサポートします。</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-num">01</div>
+      <h3>LINEで気軽に相談</h3>
+      <p>難しい手続きは不要。LINEからメッセージを送るだけで、お部屋探しがスタートできます。</p>
+    </div>
+    <div class="feature">
+      <div class="feature-num">02</div>
+      <h3>大阪エリアに精通</h3>
+      <p>梅田・難波・天王寺・堀江など、大阪各エリアの特徴を踏まえた物件をご提案します。</p>
+    </div>
+    <div class="feature">
+      <div class="feature-num">03</div>
+      <h3>幅広い物件に対応</h3>
+      <p>一人暮らし向けのコンパクトな物件から、ファミリー向けの広い物件まで幅広くご紹介。</p>
+    </div>
+    <div class="feature">
+      <div class="feature-num">04</div>
+      <h3>内見のサポートも</h3>
+      <p>気になる物件が見つかったら、内見のスケジュール調整もお手伝いします。</p>
+    </div>
+    <div class="feature">
+      <div class="feature-num">05</div>
+      <h3>希望条件を丁寧にヒアリング</h3>
+      <p>家賃・間取り・通勤経路など、あなたの希望を細かく聞いた上で物件をご提案します。</p>
+    </div>
+    <div class="feature">
+      <div class="feature-num">06</div>
+      <h3>TikTok・YouTubeでも発信中</h3>
+      <p>SNSでも物件情報を随時発信中。気になる物件があればLINEでご連絡ください。</p>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="areas-intro">
+    <div>
+      <p class="section-label">Areas</p>
+      <h2 class="section-title">対応エリア</h2>
+    </div>
+    <p>大阪市内を中心に、主要エリアの賃貸物件をご紹介しています。掲載していないエリアもお気軽にご相談ください。</p>
+  </div>
+  <div class="areas-grid">
+    <div class="area-card">
+      <div class="area-name">梅田・北区</div>
+      <div class="area-sub">都心アクセス抜群</div>
+    </div>
+    <div class="area-card">
+      <div class="area-name">難波・中央区</div>
+      <div class="area-sub">繁華街近く</div>
+    </div>
+    <div class="area-card">
+      <div class="area-name">天王寺・阿倍野</div>
+      <div class="area-sub">生活利便性が高い</div>
+    </div>
+    <div class="area-card">
+      <div class="area-name">堀江・西区</div>
+      <div class="area-sub">おしゃれな街並み</div>
+    </div>
+    <div class="area-card">
+      <div class="area-name">福島・野田</div>
+      <div class="area-sub">落ち着いた住環境</div>
+    </div>
+    <div class="area-card">
+      <div class="area-name">その他エリア</div>
+      <div class="area-sub">ご相談ください</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">まずは気軽に<br>LINEで相談を</h2>
+  <p>「どんな物件があるか見てみたい」「予算に合う部屋を探してほしい」<br>どんな小さなご相談でも大歓迎です。</p>
+  <a href="https://lin.ee/7M7Sl1S" target="_blank" rel="noopener noreferrer" class="line-btn">
+    <span class="line-icon"></span>
+    友だち追加してLINEで相談
+  </a>
+</section>
+
+<footer>
+  <p>© 2025 大阪賃貸不動産|SUMIKA. All rights reserved.</p>
+  <p>大阪の賃貸物件紹介 | TikTok · YouTube · LINE</p>
+</footer>
+
+</body>
+</html>
